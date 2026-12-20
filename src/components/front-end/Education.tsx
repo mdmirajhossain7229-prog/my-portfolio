@@ -30,29 +30,27 @@ export default function Education() {
   return (
     <section
       id="education"
-      className="bg-[#F8FAFC] px-5 py-24 text-[#0F172A]"
+      className="bg-secondary px-5 py-25 text-foreground sm:px-8 lg:px-12"
     >
       <div className="mx-auto max-w-7xl">
-
-        {/* Heading */}
+        {/* Section Heading */}
         <div className="mb-14 text-center">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-[#2563EB]">
-            Academic Background
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-primary">
+            My Qualifications
           </p>
 
           <h2 className="text-3xl font-bold sm:text-4xl">
-            My <span className="text-[#2563EB]">Education</span>
+            Education <span className="text-primary">Background</span>
           </h2>
 
-          <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-[#2563EB]" />
-
-          <p className="mx-auto mt-5 max-w-2xl leading-7 text-[#64748B]">
-            My educational background and continuous learning journey.
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
+            My academic journey, qualifications and the knowledge
+            I have gained throughout my education.
           </p>
         </div>
 
         {/* Education Cards */}
-        <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
+        <div className="mx-auto grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-2">
           {education.map((item) => {
             const Icon =
               iconMap[item.icon as keyof typeof iconMap] || GraduationCap;
@@ -64,34 +62,58 @@ export default function Education() {
             return (
               <div
                 key={item.id}
-                className="rounded-2xl border border-[#E2E8F0] bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:border-[#93C5FD] hover:shadow-md"
+                className="group rounded-2xl border border-primary/15 bg-background p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:bg-muted"
               >
-                <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB]">
-                  <Icon size={28} />
+                {/* Icon and Period */}
+                <div className="mb-6 flex items-center justify-between">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                    <Icon size={25} />
+                  </div>
+
+                  <span className="rounded-full border border-primary/20 bg-sidebar/80 px-3 py-1.5 text-xs font-medium text-primary">
+                    {period || "Ongoing"}
+                  </span>
                 </div>
 
-                <span className="text-sm font-medium text-[#2563EB]">
-                  {period || "Ongoing"}
-                </span>
+                {/* Category Heading */}
+                <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+                  Academic Qualification
+                </p>
 
-                <h3 className="mt-3 text-xl font-semibold text-[#0F172A]">
+                {/* Degree */}
+                <h3 className="text-xl font-bold text-foreground transition-colors group-hover:text-primary">
                   {item.degree}
                 </h3>
 
-                <p className="mt-2 text-sm text-[#475569]">
+                {/* Institution */}
+                <p className="mt-3 text-sm font-medium text-card-foreground">
                   {item.institution}
                 </p>
 
-                <p className="mt-2 text-sm text-[#0369A1]">
-                  {item.field_of_study}
-                </p>
+                {/* Field of Study */}
+                {item.field_of_study && (
+                  <p className="mt-2 text-sm text-muted-foreground">
+                    {item.field_of_study}
+                  </p>
+                )}
 
-                <p className="mt-5 text-sm leading-7 text-[#64748B]">
-                  {item.description}
-                </p>
+                {/* Description */}
+                {item.description && (
+                  <p className="mt-4 border-t border-primary/10 pt-4 text-sm leading-7 text-muted-foreground">
+                    {item.description}
+                  </p>
+                )}
+
+                <div className="mt-6 h-0.5 w-12 rounded-full bg-primary/50 transition-all duration-300 group-hover:w-20 group-hover:bg-primary" />
               </div>
             );
           })}
+
+          {education.length === 0 && (
+            <p className="col-span-full py-8 text-center text-sm text-muted-foreground">
+              No education information available right now.
+            </p>
+          )}
         </div>
       </div>
     </section>

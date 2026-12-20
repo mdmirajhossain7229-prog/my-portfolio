@@ -2,7 +2,12 @@
 import { useEffect, useState, type FormEvent, type ChangeEvent } from "react";
 import { supabase } from "../../lib/supabase";
 import { uploadImage } from "../../services/storage.service";
-import { Upload, UserRound } from "lucide-react";
+import {
+  Upload,
+  UserRound,
+  FileText,
+  ExternalLink,
+} from "lucide-react";
 
 interface IProfile {
   full_name: string;
@@ -14,6 +19,13 @@ interface IProfile {
   github_url: string;
   linkedin_url: string;
   website_url: string;
+  years_experience: string;
+  contact_email: string;
+  phone_number: string;
+  whatsapp_number: string;
+  facebook_url: string;
+  instagram_url: string;
+  cv_url: string;
 }
 
 const initialProfile: IProfile = {
@@ -26,6 +38,13 @@ const initialProfile: IProfile = {
   github_url: "",
   linkedin_url: "",
   website_url: "",
+  years_experience: "",
+  contact_email: "",
+  phone_number: "",
+  whatsapp_number: "",
+  facebook_url: "",
+  instagram_url: "",
+  cv_url: "",
 };
 
 export default function Profile() {
@@ -33,6 +52,7 @@ export default function Profile() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [uploadingCv, setUploadingCv] = useState(false);
   const [success, setSuccess] = useState("");
   const [error, setError] = useState("");
 
@@ -59,6 +79,13 @@ export default function Profile() {
           github_url: data.github_url ?? "",
           linkedin_url: data.linkedin_url ?? "",
           website_url: data.website_url ?? "",
+          years_experience: data.years_experience ?? "",
+          contact_email: data.contact_email ?? "",
+          phone_number: data.phone_number ?? "",
+          whatsapp_number: data.whatsapp_number ?? "",
+          facebook_url: data.facebook_url ?? "",
+          instagram_url: data.instagram_url ?? "",
+          cv_url: data.cv_url ?? "",
         });
       }
 
@@ -130,6 +157,100 @@ export default function Profile() {
     }
   };
 
+  // CV PDF Upload
+  const handleCvUpload = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+
+    if (!file) return;
+
+    setSuccess("");
+    setError("");
+
+    if (file.type !== "application/pdf") {
+      setError("Please select a PDF file only.");
+      e.target.value = "";
+      return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+      setError("CV size must be less than 10MB.");
+      e.target.value = "";
+      return;
+    }
+
+    let uploadedPath = "";
+
+    try {
+      setUploadingCv(true);
+
+      const safeFileName = file.name.replace(/[^a-zA-Z0-9._-]/g, "-");
+      const filePath = `cv/${Date.now()}-${safeFileName}`;
+
+      const { data, error: uploadError } = await supabase.storage
+        .from("portfolio-cv")
+        .upload(filePath, file, {
+          cacheControl: "3600",
+          upsert: false,
+          contentType: "application/pdf",
+        });
+
+      if (uploadError) throw uploadError;
+
+      uploadedPath = data.path;
+
+      const { data: publicUrlData } = supabase.storage
+        .from("portfolio-cv")
+        .getPublicUrl(data.path);
+
+      const cvUrl = publicUrlData.publicUrl;
+
+      const { error: databaseError } = await supabase
+        .from("profiles")
+        .update({
+          cv_url: cvUrl,
+          updated_at: new Date().toISOString(),
+        })
+        .eq("id", adminId);
+
+      if (databaseError) {
+        await supabase.storage.from("portfolio-cv").remove([uploadedPath]);
+        throw databaseError;
+      }
+
+      // Remove previous CV after the new CV is saved successfully
+      if (profile.cv_url) {
+        try {
+          const marker = "/storage/v1/object/public/portfolio-cv/";
+          const oldPath = profile.cv_url.split(marker)[1];
+
+          if (oldPath) {
+            await supabase.storage
+              .from("portfolio-cv")
+              .remove([decodeURIComponent(oldPath)]);
+          }
+        } catch (deleteError) {
+          console.error("Previous CV cleanup failed:", deleteError);
+        }
+      }
+
+      setProfile((prev) => ({
+        ...prev,
+        cv_url: cvUrl,
+      }));
+
+      setSuccess("CV uploaded successfully!");
+    } catch (err) {
+      console.error("CV upload failed:", err);
+
+      setError(
+        err instanceof Error ? err.message : "CV upload failed."
+      );
+    } finally {
+      setUploadingCv(false);
+      e.target.value = "";
+    }
+  };
+
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
@@ -157,6 +278,28 @@ export default function Profile() {
   if (loading) {
     return <div className="text-gray-400">Loading profile...</div>;
   }
+
+  const profileFields = [
+    { name: "full_name", label: "Full Name" },
+    { name: "username", label: "Username" },
+    { name: "job_title", label: "Job Title" },
+    { name: "location", label: "Location" },
+    { name: "years_experience", label: "Years Experience" },
+    { name: "github_url", label: "GitHub URL" },
+    { name: "linkedin_url", label: "LinkedIn URL" },
+    { name: "website_url", label: "Website URL" },
+  ] as const;
+
+  const contactFields = [
+    { name: "contact_email", label: "Contact Email" },
+    { name: "phone_number", label: "Phone Number" },
+    { name: "whatsapp_number", label: "WhatsApp Number" },
+  ] as const;
+
+  const socialFields = [
+    { name: "facebook_url", label: "Facebook URL" },
+    { name: "instagram_url", label: "Instagram URL" },
+  ] as const;
 
   return (
     <div>
@@ -216,37 +359,176 @@ export default function Profile() {
           </div>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2">
-          {[
-            { name: "full_name", label: "Full Name" },
-            { name: "username", label: "Username" },
-            { name: "job_title", label: "Job Title" },
-            { name: "location", label: "Location" },
-            { name: "github_url", label: "GitHub URL" },
-            { name: "linkedin_url", label: "LinkedIn URL" },
-            { name: "website_url", label: "Website URL" },
-          ].map((field) => (
-            <div key={field.name}>
-              <label
-                htmlFor={field.name}
-                className="mb-2 block text-sm font-medium text-gray-300"
-              >
-                {field.label}
-              </label>
+        {/* CV Upload */}
+        <div className="border-t border-white/10 pt-6">
+          <h2 className="mb-2 text-lg font-semibold text-white">
+            CV / Resume
+          </h2>
 
-              <input
-                id={field.name}
-                name={field.name}
-                value={profile[field.name as keyof IProfile]}
-                onChange={handleChange}
-                className="w-full rounded-lg border border-white/10 bg-[#0B1220] px-4 py-3 text-white outline-none transition focus:border-blue-500"
-                placeholder={`Enter ${field.label}`}
-              />
+          <p className="mb-4 text-sm text-gray-400">
+            Upload your latest CV in PDF format. Maximum file size 10MB.
+          </p>
+
+          <div className="flex flex-wrap items-center gap-4 rounded-xl border border-white/10 bg-[#0B1220] p-5">
+            <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-blue-600/10 text-blue-400">
+              <FileText size={30} />
             </div>
-          ))}
+
+            <div className="min-w-0 flex-1">
+              {profile.cv_url ? (
+                <>
+                  <p className="font-medium text-white">
+                    CV Uploaded
+                  </p>
+
+                  <a
+                    href={profile.cv_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-1 inline-flex items-center gap-1 text-sm text-blue-400 hover:text-blue-300"
+                  >
+                    View Current CV
+                    <ExternalLink size={14} />
+                  </a>
+                </>
+              ) : (
+                <>
+                  <p className="font-medium text-white">
+                    No CV Uploaded
+                  </p>
+
+                  <p className="mt-1 text-xs text-gray-500">
+                    Upload a PDF version of your resume.
+                  </p>
+                </>
+              )}
+            </div>
+
+            <label
+              htmlFor="cv-upload"
+              className={`inline-flex cursor-pointer items-center gap-2 rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white transition hover:bg-blue-700 ${
+                uploadingCv ? "pointer-events-none opacity-50" : ""
+              }`}
+            >
+              <Upload size={18} />
+              {uploadingCv
+                ? "Uploading..."
+                : profile.cv_url
+                  ? "Replace CV"
+                  : "Upload CV"}
+            </label>
+
+            <input
+              id="cv-upload"
+              type="file"
+              accept="application/pdf,.pdf"
+              onChange={handleCvUpload}
+              disabled={uploadingCv}
+              className="hidden"
+            />
+          </div>
         </div>
 
+        {/* Basic Profile Information */}
         <div>
+          <h2 className="mb-4 text-lg font-semibold text-white">
+            Basic Information
+          </h2>
+
+          <div className="grid gap-6 sm:grid-cols-2">
+            {profileFields.map((field) => (
+              <div key={field.name}>
+                <label
+                  htmlFor={field.name}
+                  className="mb-2 block text-sm font-medium text-gray-300"
+                >
+                  {field.label}
+                </label>
+
+                <input
+                  id={field.name}
+                  name={field.name}
+                  value={profile[field.name]}
+                  onChange={handleChange}
+                  className="w-full rounded-lg border border-white/10 bg-[#0B1220] px-4 py-3 text-white outline-none transition focus:border-blue-500"
+                  placeholder={`Enter ${field.label}`}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Contact Information */}
+        <div className="border-t border-white/10 pt-6">
+          <h2 className="mb-2 text-lg font-semibold text-white">
+            Contact Information
+          </h2>
+
+          <p className="mb-4 text-sm text-gray-400">
+            Add your contact details. Leave any field empty if you don't want
+            to display it.
+          </p>
+
+          <div className="grid gap-6 sm:grid-cols-2">
+            {contactFields.map((field) => (
+              <div key={field.name}>
+                <label
+                  htmlFor={field.name}
+                  className="mb-2 block text-sm font-medium text-gray-300"
+                >
+                  {field.label}
+                </label>
+
+                <input
+                  id={field.name}
+                  name={field.name}
+                  type={field.name === "contact_email" ? "email" : "text"}
+                  value={profile[field.name]}
+                  onChange={handleChange}
+                  className="w-full rounded-lg border border-white/10 bg-[#0B1220] px-4 py-3 text-white outline-none transition focus:border-blue-500"
+                  placeholder={`Enter ${field.label}`}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Social Media */}
+        <div className="border-t border-white/10 pt-6">
+          <h2 className="mb-2 text-lg font-semibold text-white">
+            Social Media
+          </h2>
+
+          <p className="mb-4 text-sm text-gray-400">
+            Add your social media profile links.
+          </p>
+
+          <div className="grid gap-6 sm:grid-cols-2">
+            {socialFields.map((field) => (
+              <div key={field.name}>
+                <label
+                  htmlFor={field.name}
+                  className="mb-2 block text-sm font-medium text-gray-300"
+                >
+                  {field.label}
+                </label>
+
+                <input
+                  id={field.name}
+                  name={field.name}
+                  type="url"
+                  value={profile[field.name]}
+                  onChange={handleChange}
+                  className="w-full rounded-lg border border-white/10 bg-[#0B1220] px-4 py-3 text-white outline-none transition focus:border-blue-500"
+                  placeholder={`Enter ${field.label}`}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Bio */}
+        <div className="border-t border-white/10 pt-6">
           <label
             htmlFor="bio"
             className="mb-2 block text-sm font-medium text-gray-300"
@@ -271,7 +553,7 @@ export default function Profile() {
 
         <button
           type="submit"
-          disabled={saving || uploading}
+          disabled={saving || uploading || uploadingCv}
           className="rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {saving ? "Saving..." : "Save Changes"}

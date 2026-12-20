@@ -1,9 +1,11 @@
+
 import { supabase } from "../lib/supabase";
 
 export const getProjectsCount = async () => {
   const { count, error } = await supabase
     .from("projects")
-    .select("*", { count: "exact", head: true });
+    .select("*", { count: "exact", head: true })
+    .neq("slug", "insaf-ecom");
 
   if (error) {
     throw error;

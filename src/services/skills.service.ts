@@ -10,6 +10,18 @@ export interface ISkill {
   sort_order: number;
 }
 
+export const getSkillsCount = async () => {
+  const { count, error } = await supabase
+    .from("skills")
+    .select("*", { count: "exact", head: true });
+
+  if (error) {
+    throw error;
+  }
+
+  return count ?? 0;
+};
+
 export const getSkills = async () => {
   const { data, error } = await supabase
     .from("skills")

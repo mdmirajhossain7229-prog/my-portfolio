@@ -9,6 +9,19 @@ export interface IProfile {
   github_url: string | null;
   linkedin_url: string | null;
   avatar_url: string | null;
+  years_experience: string;
+
+  // CV
+  cv_url: string | null;
+
+  // Contact Information
+  contact_email: string | null;
+  phone_number: string | null;
+  whatsapp_number: string | null;
+
+  // Social Media
+  facebook_url: string | null;
+  instagram_url: string | null;
 }
 
 export const getProfile = async () => {

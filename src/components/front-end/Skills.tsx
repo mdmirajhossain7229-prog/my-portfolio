@@ -93,23 +93,43 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="bg-[#F8FAFC] px-5 py-24 text-[#0F172A]"
+      className="relative isolate overflow-hidden bg-secondary px-5 pt-5 pb-25 text-foreground sm:px-8 lg:px-12"
     >
-      <div className="mx-auto max-w-7xl">
+      {/* Top Wave Decoration */}
+      <div className="pointer-events-none absolute top-0 left-0 z-0 w-full overflow-hidden leading-none">
+        <svg
+          className="relative block h-10 w-full sm:h-14"
+          viewBox="0 0 1440 100"
+          preserveAspectRatio="none"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M0 0H1440V35C1200 95 1040 15 800 45C560 75 320 105 0 40V0Z"
+            fill="var(--sidebar)"
+          />
+        </svg>
+      </div>
 
+      {/* Background Decoration */}
+      <div className="pointer-events-none absolute -left-40 top-1/3 -z-10 h-96 w-96 rounded-full bg-primary/5 blur-[110px]" />
+
+      <div className="relative z-10 mx-auto max-w-7xl pt-14 sm:pt-16">
         {/* Section Heading */}
-        <div className="mb-14 text-center">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-[#2563EB]">
+        <div className="mb-16 text-center">
+          <p className="mb-4 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-primary">
+            <span className="h-px w-7 bg-primary" />
             My Expertise
+            <span className="h-px w-7 bg-primary" />
           </p>
 
-          <h2 className="text-3xl font-bold sm:text-4xl">
-            Technical <span className="text-[#2563EB]">Skills</span>
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">
+            Technical <span className="text-primary">Skills</span>
           </h2>
 
-          <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-[#2563EB]" />
+          <div className="mx-auto mt-6 h-0.75 w-14 rounded-full bg-primary" />
 
-          <p className="mx-auto mt-5 max-w-2xl leading-7 text-[#64748B]">
+          <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-muted-foreground sm:text-base">
             Technologies and tools I use to build modern,
             responsive and scalable web applications.
           </p>
@@ -117,14 +137,14 @@ export default function Skills() {
 
         {/* Loading */}
         {loading && (
-          <p className="py-10 text-center text-[#64748B]">
+          <p className="py-10 text-center text-muted-foreground">
             Loading skills...
           </p>
         )}
 
         {/* Error */}
         {!loading && error && (
-          <p className="py-10 text-center text-red-500">
+          <p className="py-10 text-center text-destructive">
             {error}
           </p>
         )}
@@ -132,7 +152,6 @@ export default function Skills() {
         {/* Skills Grid */}
         {!loading && !error && (
           <div className="grid gap-6 sm:grid-cols-2">
-
             {skillGroups.map((group) => {
               const GroupIcon = group.icon;
 
@@ -143,22 +162,27 @@ export default function Skills() {
               return (
                 <div
                   key={group.title}
-                  className="rounded-2xl border border-[#E2E8F0] bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#93C5FD] hover:shadow-md"
+                  className="group rounded-2xl border border-border/50 bg-background p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:bg-muted hover:shadow-xl hover:shadow-background/20 sm:p-8"
                 >
                   {/* Category Heading */}
                   <div className="mb-7 flex items-center gap-4">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB]">
-                      <GroupIcon size={24} />
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-primary/15 bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
+                      <GroupIcon size={23} />
                     </div>
 
-                    <h3 className="text-xl font-semibold text-[#0F172A]">
-                      {group.title}
-                    </h3>
+                    <div>
+                      <h3 className="text-lg font-semibold text-foreground sm:text-xl">
+                        {group.title}
+                      </h3>
+
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        {groupSkills.length} technologies
+                      </p>
+                    </div>
                   </div>
 
                   {/* Individual Skills */}
                   <div className="flex flex-wrap gap-3">
-
                     {groupSkills.map((skill) => {
                       const SkillIcon =
                         skillIcons[skill.name] || FaCode;
@@ -166,7 +190,7 @@ export default function Skills() {
                       return (
                         <div
                           key={skill.id}
-                          className="flex items-center gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-4 py-3 text-sm text-[#475569] transition duration-300 hover:border-[#60A5FA] hover:bg-[#EFF6FF] hover:text-[#2563EB]"
+                          className="flex items-center gap-2.5 rounded-lg border border-border/50 bg-background px-4 py-3 text-sm text-secondary-foreground transition-all duration-300 hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
                         >
                           <SkillIcon size={19} />
                           <span>{skill.name}</span>
@@ -174,14 +198,17 @@ export default function Skills() {
                       );
                     })}
 
+                    {groupSkills.length === 0 && (
+                      <p className="text-sm text-muted-foreground">
+                        No skills added yet.
+                      </p>
+                    )}
                   </div>
                 </div>
               );
             })}
-
           </div>
         )}
-
       </div>
     </section>
   );

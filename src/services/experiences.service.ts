@@ -13,6 +13,18 @@ export interface IExperience {
   sort_order: number;
 }
 
+export const getExperiencesCount = async () => {
+  const { count, error } = await supabase
+    .from("experiences")
+    .select("*", { count: "exact", head: true });
+
+  if (error) {
+    throw error;
+  }
+
+  return count ?? 0;
+};
+
 export const getExperiences = async () => {
   const { data, error } = await supabase
     .from("experiences")

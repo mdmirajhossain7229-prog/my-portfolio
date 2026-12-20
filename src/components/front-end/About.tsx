@@ -1,6 +1,12 @@
 
 import { useEffect, useState } from "react";
-import { Code2, Lightbulb, Rocket } from "lucide-react";
+import {
+  Code2,
+  Lightbulb,
+  Rocket,
+  ArrowUpRight,
+} from "lucide-react";
+
 import {
   getProfile,
   type IProfile,
@@ -41,87 +47,120 @@ export default function About() {
   }, []);
 
   return (
-    <section id="about" className="bg-[#FFFFFF] px-5 py-24 text-[#0F172A]">
+    <section
+      id="about"
+      className="relative isolate overflow-hidden bg-background px-5 pt-20 text-foreground sm:px-7.5 lg:px-12 lg:py-20"
+    >
+      {/* Background Decoration */}
+      <div className="pointer-events-none absolute -right-40 top-20 -z-10 h-96 w-96 rounded-full bg-primary/5 blur-[110px]" />
+
       <div className="mx-auto max-w-7xl">
         {/* Section Heading */}
-        <div className="mb-14 text-center">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-[#2563EB]">
+        <div className="mb-16 text-center">
+          <p className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-primary">
+            <span className="h-px w-7 bg-primary" />
             Get To Know Me
+            <span className="h-px w-7 bg-primary" />
           </p>
 
-          <h2 className="text-3xl font-bold sm:text-4xl">
-            About <span className="text-[#2563EB]">Me</span>
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">
+            About <span className="text-primary">Me</span>
           </h2>
 
-          <div className="mx-auto mt-4 h-1 w-16 rounded-full bg-[#2563EB]" />
+          <div className="mx-auto mt-6 h-0.75 w-14 rounded-full bg-primary" />
         </div>
 
-        <div className="grid items-center gap-12 md:grid-cols-2">
+        {/* Main Content */}
+        <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
           {/* About Content */}
           <div>
-            <h3 className="text-2xl font-semibold leading-relaxed sm:text-3xl">
+            <div className="mb-5 flex items-center gap-3">
+              <span className="h-px w-8 bg-primary" />
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+                Who I Am
+              </p>
+            </div>
+
+            <h3 className="max-w-xl text-2xl font-semibold leading-[1.35] tracking-tight sm:text-3xl md:text-4xl">
               Turning Ideas Into
-              <span className="text-[#2563EB]">
+              <span className="text-primary">
                 {" "}Digital Experiences.
               </span>
             </h3>
 
-            <p className="mt-6 leading-8 text-slate-600">
+            <p className="mt-7 text-sm leading-8 text-muted-foreground sm:text-base">
               {profile?.bio ||
                 `I'm ${profile?.full_name || "Miraz Hossain"}, a ${
                   profile?.job_title || "Junior Full Stack Developer"
                 } passionate about building modern and user-friendly web applications.`}
             </p>
 
-            <p className="mt-4 leading-8 text-slate-600">
+            <p className="mt-5 text-sm leading-8 text-muted-foreground sm:text-base">
               My technical interests include React, Next.js, TypeScript,
               Tailwind CSS, Node.js, Express.js and Supabase. I focus on
               writing clean code, improving my skills and creating
               practical solutions to real-world problems.
             </p>
 
-            <p className="mt-4 leading-8 text-slate-600">
+            <p className="mt-5 text-sm leading-8 text-muted-foreground sm:text-base">
               I'm continuously learning and looking forward to contributing
               to a development team where I can grow and build meaningful
               software.
             </p>
 
+            {/* Contact Button */}
             <a
               href="#contact"
-              className="mt-8 inline-flex rounded-lg bg-[#2563EB] px-6 py-3 font-semibold text-white transition hover:bg-[#1D4ED8]"
+              className="group mt-9 inline-flex items-center gap-3 rounded-xl bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground transition-all duration-300 hover:brightness-110 hover:shadow-lg hover:shadow-primary/10"
             >
               Let's Connect
+              <ArrowUpRight
+                size={18}
+                className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+              />
             </a>
           </div>
 
           {/* Highlights */}
-          <div className="grid gap-5">
-            {highlights.map((item) => {
+          <div className="relative grid gap-5">
+            <div className="pointer-events-none absolute -inset-5 rounded-3xl bg-primary/5 blur-3xl" />
+
+            {highlights.map((item, index) => {
               const Icon = item.icon;
 
               return (
                 <div
                   key={item.title}
-                  className="flex gap-5 rounded-xl border border-slate-200 bg-[#F8FAFC] p-6 transition hover:-translate-y-1 hover:border-[#38BDF8] hover:shadow-lg hover:shadow-blue-100/50"
+                  className="group relative flex gap-5 rounded-2xl border border-border/50 bg-secondary p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:bg-card hover:shadow-xl hover:shadow-background/20 sm:p-7"
                 >
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-blue-100 text-[#2563EB]">
+                  {/* Icon */}
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-primary/15 bg-primary/10 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-primary-foreground">
                     <Icon size={25} />
                   </div>
 
-                  <div>
-                    <h4 className="text-lg font-semibold text-[#0F172A]">
+                  {/* Text */}
+                  <div className="flex-1">
+                    <h4 className="text-lg font-semibold text-foreground">
                       {item.title}
                     </h4>
 
-                    <p className="mt-2 text-sm leading-7 text-slate-600">
+                    <p className="mt-2 text-sm leading-7 text-muted-foreground">
                       {item.description}
                     </p>
                   </div>
+
+                  {/* Number */}
+                  <span className="absolute right-6 top-6 text-xs font-medium tracking-widest text-primary/40">
+                    0{index + 1}
+                  </span>
                 </div>
               );
             })}
           </div>
         </div>
+
+        {/* Bottom Accent */}
+        <div />
       </div>
     </section>
   );
