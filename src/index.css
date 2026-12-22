@@ -58,65 +58,67 @@
    LIGHT THEME (DEFAULT)
 ================================= */
 
+
 :root {
     color-scheme: light;
 
     /* Main Theme */
-    --background: #F8FAF8;
-    --foreground: #17251A;
+    --background: #F7FAF7;
+    --foreground: #102016;
 
     /* Cards */
     --card: #FFFFFF;
-    --card-foreground: #17251A;
+    --card-foreground: #102016;
 
     /* Popover */
     --popover: #FFFFFF;
-    --popover-foreground: #17251A;
+    --popover-foreground: #102016;
 
-    /* Primary - Green */
-    --primary: #328A3E;
+    /* Primary - Strong Green */
+    --primary: #237A32;
     --primary-foreground: #FFFFFF;
 
     /* Secondary */
-    --secondary: #EEF5EE;
-    --secondary-foreground: #263B29;
+    --secondary: #E7F1E7;
+    --secondary-foreground: #203C26;
 
     /* Muted */
     --muted: #E8F0E8;
-    --muted-foreground: #647568;
+    --muted-foreground: #46594A;
 
     /* Accent */
-    --accent: #DDF2DD;
-    --accent-foreground: #236B30;
+    --accent: #D2EBD3;
+    --accent-foreground: #195C27;
 
     /* Destructive */
     --destructive: #DC2626;
 
     /* Borders & Inputs */
-    --border: #DCE7DC;
-    --input: #DCE7DC;
-    --ring: #328A3E;
+    --border: #CCDCCC;
+    --input: #CCDCCC;
+    --ring: #237A32;
 
     /* Charts */
-    --chart-1: #328A3E;
-    --chart-2: #55A85D;
-    --chart-3: #78BE78;
-    --chart-4: #647568;
-    --chart-5: #B8CCB9;
+    --chart-1: #237A32;
+    --chart-2: #368F45;
+    --chart-3: #55A85D;
+    --chart-4: #46594A;
+    --chart-5: #8DBB91;
 
     /* Radius */
     --radius: 0.625rem;
 
     /* Sidebar */
-    --sidebar: #F0F6F0;
-    --sidebar-foreground: #17251A;
-    --sidebar-primary: #328A3E;
+    --sidebar: #EDF5ED;
+    --sidebar-foreground: #102016;
+    --sidebar-primary: #237A32;
     --sidebar-primary-foreground: #FFFFFF;
-    --sidebar-accent: #DDF2DD;
-    --sidebar-accent-foreground: #236B30;
-    --sidebar-border: #DCE7DC;
-    --sidebar-ring: #328A3E;
+    --sidebar-accent: #D2EBD3;
+    --sidebar-accent-foreground: #195C27;
+    --sidebar-border: #CCDCCC;
+    --sidebar-ring: #237A32;
 }
+
 
 /* =================================
    DARK THEME
