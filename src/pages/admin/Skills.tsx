@@ -213,14 +213,14 @@ export default function Skills() {
 
       {/* Success Message */}
       {success && (
-        <p className="mt-4 break-words text-sm text-green-400">
+        <p className="mt-4 wrap-break-word text-sm text-green-400">
           {success}
         </p>
       )}
 
       {/* Error Message */}
       {error && !open && (
-        <p className="mt-4 break-words text-sm text-red-400">
+        <p className="mt-4 wrap-break-word text-sm text-red-400">
           {error}
         </p>
       )}
@@ -257,7 +257,7 @@ export default function Skills() {
           </p>
         ) : (
           <div className="w-full overflow-x-auto">
-            <table className="w-full min-w-[700px] text-left text-sm">
+            <table className="w-full min-w-175 text-left text-sm">
               <thead className="bg-[#0B1220] text-gray-400">
                 <tr>
                   <th className="whitespace-nowrap px-4 py-4 sm:px-6">#</th>
@@ -463,7 +463,7 @@ export default function Skills() {
               </div>
 
               {error && (
-                <p className="break-words text-sm text-red-400">
+                <p className="wrap-break-word text-sm text-red-400">
                   {error}
                 </p>
               )}
