@@ -170,23 +170,31 @@ export default function Skills() {
     }
   };
 
+  const closeModal = () => {
+    setOpen(false);
+    setError("");
+    setEditingSkillId(null);
+  };
+
   return (
-    <div>
+    <div className="w-full min-w-0">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold">Skills Management</h1>
-          <p className="mt-2 text-gray-400">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
+          <h1 className="text-2xl font-bold sm:text-3xl">
+            Skills Management
+          </h1>
+          <p className="mt-2 text-sm text-gray-400 sm:text-base">
             Manage your portfolio skills.
           </p>
         </div>
 
-        <div className="flex gap-3">
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:gap-3">
           <button
             type="button"
             onClick={fetchSkills}
             disabled={loading}
-            className="flex items-center gap-2 rounded-lg border border-white/10 bg-[#111C30] px-4 py-2 text-sm text-gray-300 transition hover:bg-white/10 disabled:opacity-50"
+            className="flex items-center justify-center gap-2 rounded-lg border border-white/10 bg-[#111C30] px-3 py-2.5 text-sm text-gray-300 transition hover:bg-white/10 disabled:opacity-50 sm:px-4"
           >
             <RefreshCw size={16} />
             Refresh
@@ -195,7 +203,7 @@ export default function Skills() {
           <button
             type="button"
             onClick={handleAddSkill}
-            className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700"
+            className="flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-3 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 sm:px-4"
           >
             <Plus size={18} />
             Add Skill
@@ -205,16 +213,20 @@ export default function Skills() {
 
       {/* Success Message */}
       {success && (
-        <p className="mt-4 text-sm text-green-400">{success}</p>
+        <p className="mt-4 break-words text-sm text-green-400">
+          {success}
+        </p>
       )}
 
       {/* Error Message */}
       {error && !open && (
-        <p className="mt-4 text-sm text-red-400">{error}</p>
+        <p className="mt-4 break-words text-sm text-red-400">
+          {error}
+        </p>
       )}
 
       {/* Skills Count */}
-      <div className="mt-8 rounded-xl border border-white/10 bg-[#111C30] p-5">
+      <div className="mt-6 rounded-xl border border-white/10 bg-[#111C30] p-4 sm:mt-8 sm:p-5">
         <div className="flex items-center gap-3">
           <div className="rounded-xl bg-blue-500/10 p-3 text-blue-400">
             <Code2 size={24} />
@@ -230,26 +242,40 @@ export default function Skills() {
       </div>
 
       {/* Skills List */}
-      <div className="mt-8 overflow-hidden rounded-xl border border-white/10 bg-[#111C30]">
-        <div className="border-b border-white/10 px-6 py-5">
+      <div className="mt-6 overflow-hidden rounded-xl border border-white/10 bg-[#111C30] sm:mt-8">
+        <div className="border-b border-white/10 px-4 py-4 sm:px-6 sm:py-5">
           <h2 className="text-lg font-semibold">All Skills</h2>
         </div>
 
         {loading ? (
-          <p className="p-6 text-gray-400">Loading skills...</p>
+          <p className="p-5 text-sm text-gray-400 sm:p-6">
+            Loading skills...
+          </p>
         ) : skills.length === 0 ? (
-          <p className="p-6 text-gray-400">No skills found.</p>
+          <p className="p-5 text-sm text-gray-400 sm:p-6">
+            No skills found.
+          </p>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
+          <div className="w-full overflow-x-auto">
+            <table className="w-full min-w-[700px] text-left text-sm">
               <thead className="bg-[#0B1220] text-gray-400">
                 <tr>
-                  <th className="px-6 py-4">#</th>
-                  <th className="px-6 py-4">Skill Name</th>
-                  <th className="px-6 py-4">Category</th>
-                  <th className="px-6 py-4">Proficiency</th>
-                  <th className="px-6 py-4">Sort Order</th>
-                  <th className="px-6 py-4">Action</th>
+                  <th className="whitespace-nowrap px-4 py-4 sm:px-6">#</th>
+                  <th className="whitespace-nowrap px-4 py-4 sm:px-6">
+                    Skill Name
+                  </th>
+                  <th className="whitespace-nowrap px-4 py-4 sm:px-6">
+                    Category
+                  </th>
+                  <th className="whitespace-nowrap px-4 py-4 sm:px-6">
+                    Proficiency
+                  </th>
+                  <th className="whitespace-nowrap px-4 py-4 sm:px-6">
+                    Sort Order
+                  </th>
+                  <th className="whitespace-nowrap px-4 py-4 sm:px-6">
+                    Action
+                  </th>
                 </tr>
               </thead>
 
@@ -259,21 +285,21 @@ export default function Skills() {
                     key={skill.id}
                     className="border-t border-white/10 transition hover:bg-white/5"
                   >
-                    <td className="px-6 py-4 text-gray-400">
+                    <td className="whitespace-nowrap px-4 py-4 text-gray-400 sm:px-6">
                       {index + 1}
                     </td>
 
-                    <td className="px-6 py-4 font-medium text-white">
+                    <td className="whitespace-nowrap px-4 py-4 font-medium text-white sm:px-6">
                       {skill.name}
                     </td>
 
-                    <td className="px-6 py-4">
+                    <td className="whitespace-nowrap px-4 py-4 sm:px-6">
                       <span className="rounded-full bg-blue-500/10 px-3 py-1 text-xs text-blue-400">
                         {skill.category}
                       </span>
                     </td>
 
-                    <td className="px-6 py-4">
+                    <td className="whitespace-nowrap px-4 py-4 sm:px-6">
                       <div className="flex items-center gap-3">
                         <div className="h-2 w-24 overflow-hidden rounded-full bg-white/10">
                           <div
@@ -290,13 +316,12 @@ export default function Skills() {
                       </div>
                     </td>
 
-                    <td className="px-6 py-4 text-gray-400">
+                    <td className="whitespace-nowrap px-4 py-4 text-gray-400 sm:px-6">
                       {skill.sort_order}
                     </td>
 
-                    <td className="px-6 py-4">
+                    <td className="whitespace-nowrap px-4 py-4 sm:px-6">
                       <div className="flex items-center gap-2">
-                        {/* Edit Button */}
                         <button
                           type="button"
                           onClick={() => handleEditSkill(skill)}
@@ -306,7 +331,6 @@ export default function Skills() {
                           <Pencil size={17} />
                         </button>
 
-                        {/* Delete Button */}
                         <button
                           type="button"
                           onClick={() => handleDeleteSkill(skill)}
@@ -328,11 +352,11 @@ export default function Skills() {
 
       {/* Add / Edit Skill Dialog */}
       {open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4 py-6">
-          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-white/10 bg-[#111C30] p-6 shadow-2xl">
-            <div className="mb-6 flex items-center justify-between">
-              <div>
-                <h2 className="text-xl font-bold">
+        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/70 px-3 py-4 sm:px-4 sm:py-6">
+          <div className="my-auto max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-2xl border border-white/10 bg-[#111C30] p-4 shadow-2xl sm:p-6">
+            <div className="mb-5 flex items-start justify-between gap-3 sm:mb-6">
+              <div className="min-w-0">
+                <h2 className="text-lg font-bold sm:text-xl">
                   {editingSkillId !== null
                     ? "Edit Skill"
                     : "Add New Skill"}
@@ -347,18 +371,15 @@ export default function Skills() {
 
               <button
                 type="button"
-                onClick={() => {
-                  setOpen(false);
-                  setError("");
-                  setEditingSkillId(null);
-                }}
-                className="rounded-lg p-2 text-gray-400 transition hover:bg-white/10 hover:text-white"
+                onClick={closeModal}
+                className="shrink-0 rounded-lg p-2 text-gray-400 transition hover:bg-white/10 hover:text-white"
+                aria-label="Close dialog"
               >
                 <X size={20} />
               </button>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
               <div>
                 <label className="mb-2 block text-sm text-gray-300">
                   Skill Name
@@ -370,7 +391,7 @@ export default function Skills() {
                   onChange={handleChange}
                   required
                   placeholder="e.g. React"
-                  className="w-full rounded-lg border border-white/10 bg-[#0B1220] px-4 py-3 text-white outline-none focus:border-blue-500"
+                  className="w-full min-w-0 rounded-lg border border-white/10 bg-[#0B1220] px-3 py-3 text-sm text-white outline-none focus:border-blue-500 sm:px-4"
                 />
               </div>
 
@@ -383,7 +404,7 @@ export default function Skills() {
                   name="category"
                   value={form.category}
                   onChange={handleChange}
-                  className="w-full rounded-lg border border-white/10 bg-[#0B1220] px-4 py-3 text-white outline-none focus:border-blue-500"
+                  className="w-full min-w-0 rounded-lg border border-white/10 bg-[#0B1220] px-3 py-3 text-sm text-white outline-none focus:border-blue-500 sm:px-4"
                 >
                   <option value="Frontend">Frontend</option>
                   <option value="Backend">Backend</option>
@@ -402,7 +423,7 @@ export default function Skills() {
                   value={form.icon}
                   onChange={handleChange}
                   placeholder="e.g. React"
-                  className="w-full rounded-lg border border-white/10 bg-[#0B1220] px-4 py-3 text-white outline-none focus:border-blue-500"
+                  className="w-full min-w-0 rounded-lg border border-white/10 bg-[#0B1220] px-3 py-3 text-sm text-white outline-none focus:border-blue-500 sm:px-4"
                 />
 
                 <p className="mt-1 text-xs text-gray-500">
@@ -437,23 +458,21 @@ export default function Skills() {
                   min="0"
                   value={form.sort_order}
                   onChange={handleChange}
-                  className="w-full rounded-lg border border-white/10 bg-[#0B1220] px-4 py-3 text-white outline-none focus:border-blue-500"
+                  className="w-full min-w-0 rounded-lg border border-white/10 bg-[#0B1220] px-3 py-3 text-sm text-white outline-none focus:border-blue-500 sm:px-4"
                 />
               </div>
 
               {error && (
-                <p className="text-sm text-red-400">{error}</p>
+                <p className="break-words text-sm text-red-400">
+                  {error}
+                </p>
               )}
 
-              <div className="flex justify-end gap-3 pt-2">
+              <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end sm:gap-3">
                 <button
                   type="button"
-                  onClick={() => {
-                    setOpen(false);
-                    setError("");
-                    setEditingSkillId(null);
-                  }}
-                  className="rounded-lg border border-white/10 px-5 py-3 text-sm text-gray-300 transition hover:bg-white/5"
+                  onClick={closeModal}
+                  className="w-full rounded-lg border border-white/10 px-5 py-3 text-sm text-gray-300 transition hover:bg-white/5 sm:w-auto"
                 >
                   Cancel
                 </button>
@@ -461,7 +480,7 @@ export default function Skills() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:opacity-50"
+                  className="w-full rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:opacity-50 sm:w-auto"
                 >
                   {saving
                     ? "Saving..."

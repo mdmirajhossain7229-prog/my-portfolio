@@ -276,7 +276,7 @@ export default function Profile() {
   };
 
   if (loading) {
-    return <div className="text-gray-400">Loading profile...</div>;
+    return <div className="text-sm text-gray-400">Loading profile...</div>;
   }
 
   const profileFields = [
@@ -302,16 +302,20 @@ export default function Profile() {
   ] as const;
 
   return (
-    <div>
-      <h1 className="text-3xl font-bold">Profile Management</h1>
+    <div className="w-full min-w-0">
+      {/* Page Heading */}
+      <h1 className="text-2xl font-bold sm:text-3xl">
+        Profile Management
+      </h1>
 
-      <p className="mt-2 text-gray-400">
+      <p className="mt-2 text-sm text-gray-400 sm:text-base">
         Manage your portfolio profile information.
       </p>
 
+      {/* Profile Form */}
       <form
         onSubmit={handleSubmit}
-        className="mt-8 max-w-4xl space-y-6 rounded-2xl border border-white/10 bg-[#111C30] p-6"
+        className="mt-6 w-full min-w-0 max-w-4xl space-y-6 rounded-2xl border border-white/10 bg-[#111C30] p-4 sm:mt-8 sm:p-6"
       >
         {/* Profile Photo Upload */}
         <div>
@@ -319,8 +323,8 @@ export default function Profile() {
             Profile Photo
           </label>
 
-          <div className="flex flex-wrap items-center gap-5">
-            <div className="flex h-28 w-28 items-center justify-center overflow-hidden rounded-full border border-white/10 bg-[#0B1220]">
+          <div className="flex flex-col items-start gap-4 min-[420px]:flex-row min-[420px]:items-center sm:gap-5">
+            <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/10 bg-[#0B1220] sm:h-28 sm:w-28">
               {profile.avatar_url ? (
                 <img
                   src={profile.avatar_url}
@@ -332,10 +336,10 @@ export default function Profile() {
               )}
             </div>
 
-            <div>
+            <div className="w-full min-w-0 min-[420px]:w-auto">
               <label
                 htmlFor="profile-image"
-                className={`inline-flex cursor-pointer items-center gap-2 rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white transition hover:bg-blue-700 ${
+                className={`inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 sm:w-auto ${
                   uploading ? "pointer-events-none opacity-50" : ""
                 }`}
               >
@@ -369,8 +373,8 @@ export default function Profile() {
             Upload your latest CV in PDF format. Maximum file size 10MB.
           </p>
 
-          <div className="flex flex-wrap items-center gap-4 rounded-xl border border-white/10 bg-[#0B1220] p-5">
-            <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-blue-600/10 text-blue-400">
+          <div className="flex min-w-0 flex-col items-stretch gap-4 rounded-xl border border-white/10 bg-[#0B1220] p-4 sm:flex-row sm:items-center sm:p-5">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-600/10 text-blue-400 sm:h-14 sm:w-14">
               <FileText size={30} />
             </div>
 
@@ -406,7 +410,7 @@ export default function Profile() {
 
             <label
               htmlFor="cv-upload"
-              className={`inline-flex cursor-pointer items-center gap-2 rounded-lg bg-blue-600 px-5 py-3 font-semibold text-white transition hover:bg-blue-700 ${
+              className={`inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 sm:w-auto ${
                 uploadingCv ? "pointer-events-none opacity-50" : ""
               }`}
             >
@@ -435,9 +439,9 @@ export default function Profile() {
             Basic Information
           </h2>
 
-          <div className="grid gap-6 sm:grid-cols-2">
+          <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
             {profileFields.map((field) => (
-              <div key={field.name}>
+              <div key={field.name} className="min-w-0">
                 <label
                   htmlFor={field.name}
                   className="mb-2 block text-sm font-medium text-gray-300"
@@ -450,7 +454,7 @@ export default function Profile() {
                   name={field.name}
                   value={profile[field.name]}
                   onChange={handleChange}
-                  className="w-full rounded-lg border border-white/10 bg-[#0B1220] px-4 py-3 text-white outline-none transition focus:border-blue-500"
+                  className="w-full min-w-0 rounded-lg border border-white/10 bg-[#0B1220] px-3 py-3 text-sm text-white outline-none transition focus:border-blue-500 sm:px-4 sm:text-base"
                   placeholder={`Enter ${field.label}`}
                 />
               </div>
@@ -469,9 +473,9 @@ export default function Profile() {
             to display it.
           </p>
 
-          <div className="grid gap-6 sm:grid-cols-2">
+          <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
             {contactFields.map((field) => (
-              <div key={field.name}>
+              <div key={field.name} className="min-w-0">
                 <label
                   htmlFor={field.name}
                   className="mb-2 block text-sm font-medium text-gray-300"
@@ -485,7 +489,7 @@ export default function Profile() {
                   type={field.name === "contact_email" ? "email" : "text"}
                   value={profile[field.name]}
                   onChange={handleChange}
-                  className="w-full rounded-lg border border-white/10 bg-[#0B1220] px-4 py-3 text-white outline-none transition focus:border-blue-500"
+                  className="w-full min-w-0 rounded-lg border border-white/10 bg-[#0B1220] px-3 py-3 text-sm text-white outline-none transition focus:border-blue-500 sm:px-4 sm:text-base"
                   placeholder={`Enter ${field.label}`}
                 />
               </div>
@@ -503,9 +507,9 @@ export default function Profile() {
             Add your social media profile links.
           </p>
 
-          <div className="grid gap-6 sm:grid-cols-2">
+          <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
             {socialFields.map((field) => (
-              <div key={field.name}>
+              <div key={field.name} className="min-w-0">
                 <label
                   htmlFor={field.name}
                   className="mb-2 block text-sm font-medium text-gray-300"
@@ -519,7 +523,7 @@ export default function Profile() {
                   type="url"
                   value={profile[field.name]}
                   onChange={handleChange}
-                  className="w-full rounded-lg border border-white/10 bg-[#0B1220] px-4 py-3 text-white outline-none transition focus:border-blue-500"
+                  className="w-full min-w-0 rounded-lg border border-white/10 bg-[#0B1220] px-3 py-3 text-sm text-white outline-none transition focus:border-blue-500 sm:px-4 sm:text-base"
                   placeholder={`Enter ${field.label}`}
                 />
               </div>
@@ -543,18 +547,28 @@ export default function Profile() {
             value={profile.bio}
             onChange={handleChange}
             placeholder="Write something about yourself..."
-            className="w-full resize-none rounded-lg border border-white/10 bg-[#0B1220] px-4 py-3 text-white outline-none transition focus:border-blue-500"
+            className="w-full min-w-0 resize-y rounded-lg border border-white/10 bg-[#0B1220] px-3 py-3 text-sm text-white outline-none transition focus:border-blue-500 sm:px-4 sm:text-base"
           />
         </div>
 
-        {error && <p className="text-sm text-red-400">{error}</p>}
+        {/* Error & Success Messages */}
+        {error && (
+          <p className="break-words text-sm text-red-400">
+            {error}
+          </p>
+        )}
 
-        {success && <p className="text-sm text-green-400">{success}</p>}
+        {success && (
+          <p className="break-words text-sm text-green-400">
+            {success}
+          </p>
+        )}
 
+        {/* Save Button */}
         <button
           type="submit"
           disabled={saving || uploading || uploadingCv}
-          className="rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+          className="w-full rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:text-base"
         >
           {saving ? "Saving..." : "Save Changes"}
         </button>

@@ -9,6 +9,7 @@ import {
   BriefcaseBusiness,
   GraduationCap,
 } from "lucide-react";
+
 import { supabase } from "../../lib/supabase";
 import { getProjectsCount } from "../../services/projects.service";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
@@ -107,175 +108,197 @@ export default function Dashboard() {
     });
   }, []);
 
-  return (
-    <div>
-      <h1 className="text-3xl font-bold">Dashboard</h1>
+  const statistics = [
+    {
+      title: "Total Skills",
+      value: totalSkills,
+      icon: Code2,
+      color: "bg-blue-500/10 text-blue-400",
+    },
+    {
+      title: "Total Projects",
+      value: totalProjects,
+      icon: FolderKanban,
+      color: "bg-purple-500/10 text-purple-400",
+    },
+    {
+      title: "Total Messages",
+      value: totalMessages,
+      icon: Mail,
+      color: "bg-green-500/10 text-green-400",
+    },
+    {
+      title: "Total Experience",
+      value: totalExperience,
+      icon: BriefcaseBusiness,
+      color: "bg-orange-500/10 text-orange-400",
+    },
+    {
+      title: "Total Education",
+      value: totalEducation,
+      icon: GraduationCap,
+      color: "bg-pink-500/10 text-pink-400",
+    },
+  ];
 
-      <p className="mt-2 text-gray-400">
-        Welcome to your portfolio admin panel.
-      </p>
+  return (
+    <div className="w-full min-w-0 space-y-7 sm:space-y-8">
+
+      {/* Page Heading */}
+      <div>
+        <h1 className="text-2xl font-bold sm:text-3xl">
+          Dashboard
+        </h1>
+
+        <p className="mt-2 text-sm text-gray-400 sm:text-base">
+          Welcome to your portfolio admin panel.
+        </p>
+      </div>
 
       {/* Statistics */}
-      <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 sm:gap-6 xl:grid-cols-3">
 
-        {/* Total Skills */}
-        <div className="rounded-2xl border border-white/10 bg-[#111C30] p-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-400">Total Skills</p>
-              <h2 className="mt-3 text-3xl font-bold">
-                {loading ? "..." : totalSkills}
-              </h2>
-            </div>
-            <div className="rounded-xl bg-blue-500/10 p-3 text-blue-400">
-              <Code2 size={26} />
-            </div>
-          </div>
-        </div>
+        {statistics.map((item) => {
+          const Icon = item.icon;
 
-        {/* Total Projects */}
-        <div className="rounded-2xl border border-white/10 bg-[#111C30] p-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-400">Total Projects</p>
-              <h2 className="mt-3 text-3xl font-bold">
-                {loading ? "..." : totalProjects}
-              </h2>
-            </div>
-            <div className="rounded-xl bg-purple-500/10 p-3 text-purple-400">
-              <FolderKanban size={26} />
-            </div>
-          </div>
-        </div>
+          return (
+            <div
+              key={item.title}
+              className="min-w-0 rounded-2xl border border-white/10 bg-[#111C30] p-4 transition hover:border-white/20 sm:p-6"
+            >
+              <div className="flex items-center justify-between gap-3">
 
-        {/* Total Messages */}
-        <div className="rounded-2xl border border-white/10 bg-[#111C30] p-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-400">Total Messages</p>
-              <h2 className="mt-3 text-3xl font-bold">
-                {loading ? "..." : totalMessages}
-              </h2>
-            </div>
-            <div className="rounded-xl bg-green-500/10 p-3 text-green-400">
-              <Mail size={26} />
-            </div>
-          </div>
-        </div>
+                <div className="min-w-0">
+                  <p className="text-xs text-gray-400 sm:text-sm">
+                    {item.title}
+                  </p>
 
-        {/* Total Experience */}
-        <div className="rounded-2xl border border-white/10 bg-[#111C30] p-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-400">Total Experience</p>
-              <h2 className="mt-3 text-3xl font-bold">
-                {loading ? "..." : totalExperience}
-              </h2>
-            </div>
-            <div className="rounded-xl bg-orange-500/10 p-3 text-orange-400">
-              <BriefcaseBusiness size={26} />
-            </div>
-          </div>
-        </div>
+                  <h2 className="mt-2 text-2xl font-bold sm:mt-3 sm:text-3xl">
+                    {loading ? "..." : item.value}
+                  </h2>
+                </div>
 
-        {/* Total Education */}
-        <div className="rounded-2xl border border-white/10 bg-[#111C30] p-6">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-400">Total Education</p>
-              <h2 className="mt-3 text-3xl font-bold">
-                {loading ? "..." : totalEducation}
-              </h2>
+                <div className={`shrink-0 rounded-xl p-2.5 sm:p-3 ${item.color}`}>
+                  <Icon size={23} className="sm:h-[26px] sm:w-[26px]" />
+                </div>
+
+              </div>
             </div>
-            <div className="rounded-xl bg-pink-500/10 p-3 text-pink-400">
-              <GraduationCap size={26} />
-            </div>
-          </div>
-        </div>
+          );
+        })}
 
       </div>
 
       {/* Profile Information */}
-      <div className="mt-8 rounded-2xl border border-white/10 bg-[#111C30] p-6">
+      <div className="min-w-0 rounded-2xl border border-white/10 bg-[#111C30] p-4 sm:p-6">
+
+        {/* Section Heading */}
         <div className="mb-6 flex items-center gap-3">
-          <div className="rounded-xl bg-blue-500/10 p-3 text-blue-400">
-            <UserRound size={24} />
+          <div className="shrink-0 rounded-xl bg-blue-500/10 p-2.5 text-blue-400 sm:p-3">
+            <UserRound size={23} />
           </div>
 
-          <div>
-            <h2 className="text-xl font-bold">Profile Information</h2>
-            <p className="text-sm text-gray-400">
+          <div className="min-w-0">
+            <h2 className="text-lg font-bold sm:text-xl">
+              Profile Information
+            </h2>
+
+            <p className="mt-1 text-xs text-gray-400 sm:text-sm">
               Your portfolio profile details
             </p>
           </div>
         </div>
 
         {loading ? (
-          <p className="text-gray-400">Loading profile...</p>
+          <p className="text-sm text-gray-400">
+            Loading profile...
+          </p>
         ) : profile ? (
-          <div className="grid gap-5 sm:grid-cols-2">
-            <div>
-              <p className="text-sm text-gray-400">Full Name</p>
-              <p className="mt-1 font-medium">
+          <div className="grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
+
+            {/* Full Name */}
+            <div className="min-w-0">
+              <p className="text-xs text-gray-400 sm:text-sm">
+                Full Name
+              </p>
+
+              <p className="mt-1 break-words text-sm font-medium sm:text-base">
                 {profile.full_name || "Not set"}
               </p>
             </div>
 
-            <div>
-              <p className="text-sm text-gray-400">Job Title</p>
-              <p className="mt-1 font-medium">
+            {/* Job Title */}
+            <div className="min-w-0">
+              <p className="text-xs text-gray-400 sm:text-sm">
+                Job Title
+              </p>
+
+              <p className="mt-1 break-words text-sm font-medium sm:text-base">
                 {profile.job_title || "Not set"}
               </p>
             </div>
 
-            <div>
-              <p className="flex items-center gap-2 text-sm text-gray-400">
-                <MapPin size={16} /> Location
+            {/* Location */}
+            <div className="min-w-0">
+              <p className="flex items-center gap-2 text-xs text-gray-400 sm:text-sm">
+                <MapPin size={16} />
+                Location
               </p>
-              <p className="mt-1 font-medium">
+
+              <p className="mt-1 break-words text-sm font-medium sm:text-base">
                 {profile.location || "Not set"}
               </p>
             </div>
 
-            <div>
-              <p className="flex items-center gap-2 text-sm text-gray-400">
-                <FaGithub size={16} /> GitHub
+            {/* GitHub */}
+            <div className="min-w-0">
+              <p className="flex items-center gap-2 text-xs text-gray-400 sm:text-sm">
+                <FaGithub size={16} />
+                GitHub
               </p>
+
               {profile.github_url ? (
                 <a
                   href={profile.github_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1 block break-all text-blue-400 hover:underline"
+                  className="mt-1 block break-all text-sm text-blue-400 hover:underline sm:text-base"
                 >
                   {profile.github_url}
                 </a>
               ) : (
-                <p className="mt-1">Not set</p>
+                <p className="mt-1 text-sm">Not set</p>
               )}
             </div>
 
-            <div>
-              <p className="flex items-center gap-2 text-sm text-gray-400">
-                <FaLinkedin size={16} /> LinkedIn
+            {/* LinkedIn */}
+            <div className="min-w-0">
+              <p className="flex items-center gap-2 text-xs text-gray-400 sm:text-sm">
+                <FaLinkedin size={16} />
+                LinkedIn
               </p>
+
               {profile.linkedin_url ? (
                 <a
                   href={profile.linkedin_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1 block break-all text-blue-400 hover:underline"
+                  className="mt-1 block break-all text-sm text-blue-400 hover:underline sm:text-base"
                 >
                   {profile.linkedin_url}
                 </a>
               ) : (
-                <p className="mt-1">Not set</p>
+                <p className="mt-1 text-sm">Not set</p>
               )}
             </div>
+
           </div>
         ) : (
-          <p className="text-red-400">Profile information not found.</p>
+          <p className="text-sm text-red-400">
+            Profile information not found.
+          </p>
         )}
+
       </div>
     </div>
   );
